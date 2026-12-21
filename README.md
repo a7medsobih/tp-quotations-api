@@ -1,13 +1,13 @@
 # CMS & CRUD Backend Template
 
-A reusable Node.js and Express backend template for CMS and CRUD applications. It includes ready-to-use database, authentication, media upload, and security configuration. The `team` module is a practical CRUD example that can be copied and adapted for new resources.
+A Node.js and Express backend for the Technopneumatic quotation system. It includes database, cookie-based authentication, and security configuration. The `team` module is a legacy CRUD example.
 
 ## Tech Stack
 
 - Node.js and Express 5
 - MongoDB and Mongoose
-- JWT and bcryptjs for administrator authentication
-- Cloudinary and Multer for image and file uploads
+- JWT and bcryptjs for employee authentication
+- Cloudinary for quotation PDFs
 - Zod for request validation
 - Helmet, CORS, and express-rate-limit for baseline security
 
@@ -17,18 +17,18 @@ A reusable Node.js and Express backend template for CMS and CRUD applications. I
 src/
   config/        Database, authentication, Cloudinary, and CORS configuration
   middlewares/   Authentication and error-handling middleware
-  modules/       Independent modules: auth, media, and team (CRUD example)
+  modules/       Authentication and legacy team modules
   app.js         Express setup and route registration
   server.js      Application entry point
 ```
 
-`ADMIN_EMAIL` and `ADMIN_PASSWORD` are only required when running the initial administrator seed command. Multiple allowed client origins can be separated with commas in `CLIENT_URL`.
+`USER_EMAIL` and `USER_PASSWORD` are only required when running the initial user seed command. Multiple allowed client origins can be separated with commas in `CLIENT_URL`.
 
 ## Running the Project
 
 ```bash
 npm install
-npm run seed:admin
+npm run seed:user
 npm run dev
 ```
 

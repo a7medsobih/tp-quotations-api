@@ -6,8 +6,8 @@ import { changePassword, login, logout, me } from "./auth.controller.js";
 
 const router = Router();
 
-// The in-memory store is appropriate for local development. Use a shared store
-// when running multiple production server instances.
+// This per-instance limiter is a local safeguard only. Configure an external
+// shared store before relying on rate limits across serverless instances.
 const loginRateLimit = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,

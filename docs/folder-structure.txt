@@ -40,9 +40,4 @@ backend/
         │   ├── media.schema.js           # Upload request-validation schemas
         │   ├── media.service.js          # Media business logic and Cloudinary calls
         │   └── media.upload.js            # Multer upload configuration
-        └── team/
-            ├── team.controller.js        # Team request handlers
-            ├── team.model.js             # Team-member Mongoose model
-            ├── team.routes.js            # Admin and public team endpoints
-            ├── team.schema.js            # Team request-validation schemas
-            └── team.service.js           # Team business logic
+        

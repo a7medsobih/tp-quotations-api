@@ -8,9 +8,9 @@ import apiRateLimit from "./config/rate-limit.js";
 import errorHandler from "./middlewares/error-handler.js";
 import notFound from "./middlewares/not-found.js";
 import authRouter from "./modules/auth/auth.routes.js";
-import mediaRouter from "./modules/media/media.routes.js";
-import { adminTeamRouter, publicTeamRouter } from "./modules/team/team.routes.js";
-
+import productRouter from "./modules/products/product.routes.js";
+import customerRouter from "./modules/customers/customer.routes.js";
+import quotationRouter from "./modules/quotations/quotation.routes.js";
 const app = express();
 
 // Security headers
@@ -39,11 +39,12 @@ app.get("/api/v1/health", (req, res) => {
 
 // Admin routes
 app.use("/admin/v1/auth", authRouter);
-app.use("/admin/media", apiRateLimit, mediaRouter);
-app.use("/admin/team", apiRateLimit, adminTeamRouter);
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/products", productRouter);
+app.use("/api/v1/customers", customerRouter);
+app.use("/api/v1/quotations", quotationRouter);
 
 // Public routes
-app.use("/team", apiRateLimit, publicTeamRouter);
 
 app.use(notFound);
 app.use(errorHandler);
