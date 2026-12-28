@@ -7,7 +7,6 @@ A Node.js and Express backend for the Technopneumatic quotation system. It inclu
 - Node.js and Express 5
 - MongoDB and Mongoose
 - JWT and bcryptjs for employee authentication
-- Cloudinary for quotation PDFs
 - Zod for request validation
 - Helmet, CORS, and express-rate-limit for baseline security
 
@@ -15,7 +14,7 @@ A Node.js and Express backend for the Technopneumatic quotation system. It inclu
 
 ```text
 src/
-  config/        Database, authentication, Cloudinary, and CORS configuration
+  config/        Database, authentication, and CORS configuration
   middlewares/   Authentication and error-handling middleware
   modules/       Authentication and legacy team modules
   app.js         Express setup and route registration

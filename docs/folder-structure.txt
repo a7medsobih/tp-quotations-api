@@ -1,43 +1,41 @@
-Backend Project Folder Structure
+﻿Backend Project Folder Structure
 ================================
 
 backend/
-├── .env.example                         # Environment-variable template
-├── AGENTS.md                            # Backend development instructions
-├── package.json                         # Scripts and package manifest
-├── package-lock.json                    # Locked dependency versions
-├── README.md                            # Setup and usage documentation
-├── vercel.json                          # Vercel deployment configuration
-├── docs/
-│   ├── folder-structure.txt             # This project-structure reference
-│   └── Technopneumatic-Quotation-System-SRS-v1.0-EN.md
-└── src/
-    ├── app.js                           # Express configuration and route registration
-    ├── server.js                        # Application entry point and database startup
-    ├── config/
-    │   ├── auth.js                      # JWT and authentication configuration
-    │   ├── cloudinary.js                # Cloudinary client configuration
-    │   ├── cors.js                      # Allowed-origin CORS configuration
-    │   ├── db.js                        # MongoDB connection setup
-    │   └── rate-limit.js                # API rate-limit middleware
-    ├── middlewares/
-    │   ├── error-handler.js             # Centralized error response handler
-    │   ├── not-found.js                 # Fallback handler for unknown routes
-    │   └── require-auth.js              # Authentication guard
-    └── modules/
-        ├── auth/
-        │   ├── admin.model.js            # Administrator Mongoose model
-        │   ├── auth.controller.js        # Authentication request handlers
-        │   ├── auth.routes.js            # Authentication endpoints
-        │   ├── auth.schema.js            # Zod request-validation schemas
-        │   ├── auth.service.js           # Authentication business logic
-        │   └── scripts/
-        │       └── create-initial-admin.js # Initial administrator seed script
-        ├── media/
-        │   ├── media.controller.js       # Upload request handlers
-        │   ├── media.model.js            # Media Mongoose model
-        │   ├── media.routes.js           # Media endpoints
-        │   ├── media.schema.js           # Upload request-validation schemas
-        │   ├── media.service.js          # Media business logic and Cloudinary calls
-        │   └── media.upload.js            # Multer upload configuration
+â”œâ”€â”€ .env.example                         # Environment-variable template
+â”œâ”€â”€ AGENTS.md                            # Backend development instructions
+â”œâ”€â”€ package.json                         # Scripts and package manifest
+â”œâ”€â”€ package-lock.json                    # Locked dependency versions
+â”œâ”€â”€ README.md                            # Setup and usage documentation
+â”œâ”€â”€ vercel.json                          # Vercel deployment configuration
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ folder-structure.txt             # This project-structure reference
+â”‚   â””â”€â”€ Technopneumatic-Quotation-System-SRS-v1.0-EN.md
+â””â”€â”€ src/
+    â”œâ”€â”€ app.js                           # Express configuration and route registration
+    â”œâ”€â”€ server.js                        # Application entry point and database startup
+    â”œâ”€â”€ config/
+    â”‚   â”œâ”€â”€ auth.js                      # JWT and authentication configuration
+    â”‚   â”œâ”€â”€ cors.js                      # Allowed-origin CORS configuration
+    â”‚   â”œâ”€â”€ db.js                        # MongoDB connection setup
+    â”‚   â””â”€â”€ rate-limit.js                # API rate-limit middleware
+    â”œâ”€â”€ middlewares/
+    â”‚   â”œâ”€â”€ error-handler.js             # Centralized error response handler
+    â”‚   â”œâ”€â”€ not-found.js                 # Fallback handler for unknown routes
+    â”‚   â””â”€â”€ require-auth.js              # Authentication guard
+    â””â”€â”€ modules/
+        â”œâ”€â”€ auth/
+        â”‚   â”œâ”€â”€ admin.model.js            # Administrator Mongoose model
+        â”‚   â”œâ”€â”€ auth.controller.js        # Authentication request handlers
+        â”‚   â”œâ”€â”€ auth.routes.js            # Authentication endpoints
+        â”‚   â”œâ”€â”€ auth.schema.js            # Zod request-validation schemas
+        â”‚   â”œâ”€â”€ auth.service.js           # Authentication business logic
+        â”‚   â””â”€â”€ scripts/
+        â”‚       â””â”€â”€ create-initial-admin.js # Initial administrator seed script
+        â”œâ”€â”€ media/
+        â”‚   â”œâ”€â”€ media.controller.js       # Upload request handlers
+        â”‚   â”œâ”€â”€ media.model.js            # Media Mongoose model
+        â”‚   â”œâ”€â”€ media.routes.js           # Media endpoints
+        â”‚   â”œâ”€â”€ media.schema.js           # Upload request-validation schemas
+        â”‚   â””â”€â”€ media.upload.js            # Multer upload configuration
         

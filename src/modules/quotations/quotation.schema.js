@@ -7,7 +7,7 @@ const newProduct = z
     manufacturer: text,
     defaultPrice: z.number().nonnegative(),
   })
-  .refine((x) => x.nameAr || x.nameEn);
+  .refine((x) => x.nameAr || x.nameEn, { message: "PRODUCT_NAME_REQUIRED" });
 const customer = z
   .object({
     companyNameAr: z.string().trim().max(200).optional(),
@@ -15,7 +15,9 @@ const customer = z
     contactName: z.string().trim().max(200).optional(),
     phone: z.string().trim().max(50).optional(),
   })
-  .refine((x) => x.companyNameAr || x.companyNameEn);
+  .refine((x) => x.companyNameAr || x.companyNameEn, {
+    message: "CUSTOMER_NAME_REQUIRED",
+  });
 const item = z
   .object({
     productId: z
@@ -27,7 +29,9 @@ const item = z
     unit: text,
     unitPrice: z.number().nonnegative(),
   })
-  .refine((x) => Boolean(x.productId) || Boolean(x.product));
+  .refine((x) => Boolean(x.productId) || Boolean(x.product), {
+    message: "PRODUCT_REQUIRED",
+  });
 export const createSchema = z
   .object({
     language: z.enum(["ar", "en"]),
@@ -43,8 +47,11 @@ export const createSchema = z
     terms: z.record(z.string(), z.unknown()).optional(),
     notes: z.string().max(5000).optional(),
   })
-  .refine((x) => Boolean(x.customerId) || Boolean(x.customer));
+  .refine((x) => Boolean(x.customerId) || Boolean(x.customer), {
+    message: "CUSTOMER_REQUIRED",
+  });
 export const idSchema = z.object({ id: z.string().regex(/^[a-f\d]{24}$/i) });
+export const pdfSchema = z.object({ html: z.string().min(1).max(1_900_000) });
 export const searchSchema = z.object({
   q: z.string().trim().max(100).optional(),
 });

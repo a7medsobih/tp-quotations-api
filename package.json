@@ -14,9 +14,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@sparticuz/chromium": "158.0.1",
+    "@sparticuz/chromium": "143.0.4",
     "bcryptjs": "^3.0.3",
-    "cloudinary": "^2.11.0",
+    "cloudinary": "2.8.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.8",
@@ -25,7 +25,7 @@
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.2",
-    "puppeteer-core": "26.0.0",
+    "puppeteer-core": "24.37.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
