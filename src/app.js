@@ -3,6 +3,7 @@ import express from "express";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
+import connectDB from "./config/db.js";
 import corsMiddleware from "./config/cors.js";
 import apiRateLimit from "./config/rate-limit.js";
 import errorHandler from "./middlewares/error-handler.js";
@@ -14,9 +15,7 @@ import quotationRouter from "./modules/quotations/quotation.routes.js";
 const app = express();
 
 // Vercel supplies and overwrites X-Forwarded-For at its proxy boundary.
-if (process.env.NODE_ENV === "production") {
-    app.set("trust proxy", 1);
-}
+app.set("trust proxy", 1);
 
 // Security headers
 app.use(helmet());
@@ -28,6 +27,16 @@ app.use(corsMiddleware);
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("Database connection failed:", { name: error.name, code: error.code });
+        res.status(503).json({ success: false, message: "Service temporarily unavailable" });
+    }
+});
 
 // API routes
 app.use("/api/v1", apiRateLimit);

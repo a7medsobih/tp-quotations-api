@@ -17,10 +17,20 @@ const connectDB = async () => {
     }
 
     if (!connectionPromise) {
+        console.info("MongoDB connection starting", { readyState: mongoose.connection.readyState });
         connectionPromise = mongoose.connect(MONGODB_URI)
             .then(() => {
                 console.log(`MongoDB connected: ${mongoose.connection.host}`);
                 return mongoose.connection;
+            })
+            .catch((error) => {
+                console.error("MongoDB connection attempt failed", {
+                    name: error.name,
+                    code: error.code,
+                    reason: error.reason?.type,
+                    readyState: mongoose.connection.readyState,
+                });
+                throw error;
             })
             .finally(() => {
                 connectionPromise = undefined;
