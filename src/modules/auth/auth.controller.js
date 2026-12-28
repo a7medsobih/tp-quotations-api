@@ -7,10 +7,10 @@ import { comparePassword, hashPassword } from "./auth.service.js";
 const invalidCredentials = (res) =>
     res.status(401).json({ success: false, message: "Invalid email or password" });
 
-const cookieOptions = () => ({
+const cookieOptions = (req) => ({
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: req.secure,
+    sameSite: req.secure ? "none" : "lax",
     path: "/",
 });
 
@@ -46,12 +46,13 @@ export const login = async (req, res, next) => {
         if (!user.loginId) user.loginId = input.email;
         user.lastLoginAt = new Date();
         await user.save();
-        res.cookie("token", signAccessToken(user), { ...cookieOptions(), maxAge: 24 * 60 * 60 * 1000 });
+        const token = signAccessToken(user);
+        res.cookie("token", token, { ...cookieOptions(req), maxAge: 24 * 60 * 60 * 1000 });
 
         return res.status(200).json({
             success: true,
             message: "Logged in successfully",
-            data: { user: userResponse(user) },
+            data: { user: userResponse(user), token },
         });
     } catch (error) {
         return next(error);
@@ -59,7 +60,7 @@ export const login = async (req, res, next) => {
 };
 
 export const logout = (req, res) => {
-    res.clearCookie("token", cookieOptions());
+    res.clearCookie("token", cookieOptions(req));
     return res.status(200).json({ success: true, message: "Logged out successfully" });
 };
 

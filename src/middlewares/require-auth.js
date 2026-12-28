@@ -2,7 +2,8 @@ import { verifyAccessToken } from "../config/auth.js";
 import User from "../modules/auth/user.model.js";
 
 export default async function requireAuth(req, res, next) {
-    const token = req.cookies?.token;
+    const bearer = req.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
+    const token = bearer || req.cookies?.token;
     if (!token) {
         return res.status(401).json({ success: false, message: "Unauthorized" });
     }
