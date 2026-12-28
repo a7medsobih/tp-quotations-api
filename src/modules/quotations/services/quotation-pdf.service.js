@@ -84,6 +84,32 @@ function upload(buffer, publicId) {
   });
 }
 
+function filenamePart(value) {
+  return value
+    .trim()
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function buildPdfPublicId(quotation, timestamp) {
+  const isArabic = quotation.language === "ar";
+  const primaryName = filenamePart(
+    isArabic
+      ? quotation.customerSnapshot?.companyNameAr || ""
+      : quotation.customerSnapshot?.companyNameEn || "",
+  );
+  const fallbackName = filenamePart(
+    isArabic
+      ? quotation.customerSnapshot?.companyNameEn || ""
+      : quotation.customerSnapshot?.companyNameAr || "",
+  );
+  const companyName = primaryName || fallbackName || "Company";
+  const language = isArabic ? "AR" : "EN";
+  const filename = `${quotation.quotationNumber}-${companyName}-${language}`;
+  return `technopneumatic/quotations/${quotation._id}-${timestamp}/${filename}`;
+}
+
 export async function generateQuotationPdf(id, html) {
   configureCloudinary();
   const origins = (process.env.CLIENT_URL?.split(",") || [])
@@ -101,8 +127,8 @@ export async function generateQuotationPdf(id, html) {
     origins.push("http://localhost:3000", "http://localhost:5173");
   }
   if (!origins.length) throw Object.assign(new Error("PDF_CLIENT_ORIGIN_MISSING"), { status: 503, code: "PDF_CLIENT_ORIGIN_MISSING" });
-  const quotationExists = await Quotation.exists({ _id: id });
-  if (!quotationExists) throw Object.assign(new Error("QUOTATION_NOT_FOUND"), { status: 404, code: "QUOTATION_NOT_FOUND" });
+  const sourceQuotation = await Quotation.findById(id).lean();
+  if (!sourceQuotation) throw Object.assign(new Error("QUOTATION_NOT_FOUND"), { status: 404, code: "QUOTATION_NOT_FOUND" });
   const browserStarted = Date.now();
   let browser;
   try {
@@ -135,11 +161,13 @@ export async function generateQuotationPdf(id, html) {
     });
     logStep(id, "pdfGeneration", pdfStarted);
     const uploadStarted = Date.now();
-    const folder = process.env.CLOUDINARY_FOLDER?.trim().replace(/^\/+|\/+$/g, "") || "quotations";
-    const uploaded = await upload(buffer, `${folder}/${id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+    const uploaded = await upload(
+      buffer,
+      buildPdfPublicId(sourceQuotation, Date.now()),
+    );
     logStep(id, "cloudinaryUpload", uploadStarted);
     const saveStarted = Date.now();
-    const previousPublicId = (await Quotation.findById(id).select("pdf.publicId").lean())?.pdf?.publicId;
+    const previousPublicId = sourceQuotation.pdf?.publicId;
     const generatedAt = new Date();
     let quotation;
     try {
