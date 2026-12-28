@@ -22,9 +22,8 @@ const connectDB = async () => {
                 console.log(`MongoDB connected: ${mongoose.connection.host}`);
                 return mongoose.connection;
             })
-            .catch((error) => {
+            .finally(() => {
                 connectionPromise = undefined;
-                throw error;
             });
     }
 

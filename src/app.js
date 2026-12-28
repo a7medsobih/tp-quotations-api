@@ -13,6 +13,11 @@ import customerRouter from "./modules/customers/customer.routes.js";
 import quotationRouter from "./modules/quotations/quotation.routes.js";
 const app = express();
 
+// Vercel supplies and overwrites X-Forwarded-For at its proxy boundary.
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 // Security headers
 app.use(helmet());
 
