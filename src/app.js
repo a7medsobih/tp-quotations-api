@@ -32,7 +32,7 @@ app.use("/admin/v1", apiRateLimit);
 app.get("/api/v1/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "CMS CRUD API is running",
+        message: "Technopneumatic Quotation API is running",
         timestamp: new Date().toISOString(),
     });
 });

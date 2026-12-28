@@ -23,6 +23,15 @@ src/
 
 `USER_EMAIL` and `USER_PASSWORD` are only required when running the initial user seed command. Multiple allowed client origins can be separated with commas in `CLIENT_URL`.
 
+## Vercel deployment
+
+Deploy this repository with its root directory set to the repository root. Set
+`MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` (the exact frontend origin, without a
+path), and `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
+`CLOUDINARY_API_SECRET` in the Vercel Production environment. Vercel provides
+`NODE_ENV=production`; `PORT`, `USER_EMAIL`, and `USER_PASSWORD` are not needed
+for normal production requests.
+
 ## Running the Project
 
 ```bash
